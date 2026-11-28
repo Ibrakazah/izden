@@ -35,7 +35,8 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     page = b.new_page(viewport={"width": 1920, "height": 1080})
     page.goto(out.as_uri())
-    page.wait_for_timeout(500)
+    page.evaluate('document.fonts.ready')
+    page.wait_for_timeout(1500)
     page.pdf(path=str(ROOT / "slides.pdf"), width="1920px", height="1080px", print_background=True)
     n = page.locator(".slide").count()
     for variant in ("full", "video"):

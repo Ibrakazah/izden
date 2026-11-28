@@ -4,272 +4,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920">
 <title>Ізден — презентация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f2e8;--paper-2:#efe7d7;--card:#fffdf8;--ink:#1d2a29;--ink-2:#3b4a48;--muted:#6b7672;--line:#e3d9c6;--teal:#16524d;--teal-2:#20756d;--teal-soft:#dcebe7;--marker:#f6cf6a;--marker-soft:rgba(246,207,106,.55);--coral:#c4512f;--coral-soft:#f8e1d7;--green:#2f7a4b;--green-soft:#dcefe1;--indigo:#3f5aa0;--plum:#8a4e86}
+:root{--deep:#0b3532;--teal:#0f4c47;--teal2:#1d6f67;--mint:#9fdccf;--mint-soft:#e3f2ee;--sun:#f6c445;--sun-soft:#fdf0c8;--coral:#e0603a;--coral-soft:#fbe3da;--indigo:#4561b0;--indigo-soft:#e2e8f7;--ink:#13201f;--ink2:#3a4947;--muted:#6f7a77;--paper:#f6f1e7;--card:#fffdf8;--line:#e6dcc8}
 *{box-sizing:border-box}
-html,body{margin:0;background:#d9d1c1}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+html,body{margin:0;background:#cfc6b4}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
 @page{size:1920px 1080px;margin:0}
-.slide{width:1920px;height:1080px;background:var(--paper);position:relative;overflow:hidden;padding:84px 110px 70px;margin:0 auto 24px;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;padding:96px 120px 80px;margin:0 auto 24px;page-break-after:always;break-after:page;background:var(--paper)}
 @media print{html,body{background:var(--paper)}.slide{margin:0}}
-.num{position:absolute;right:56px;bottom:36px;font-size:22px;color:var(--muted)}
-.brand{position:absolute;left:110px;bottom:36px;font-size:22px;color:var(--muted)}
-.brand b{color:var(--teal)}
-h1{font-size:76px;line-height:1.08;margin:0 0 28px;letter-spacing:-.015em}
-h2{font-size:58px;line-height:1.1;margin:0 0 40px;letter-spacing:-.01em}
-h3{font-size:34px;margin:0 0 14px}
-p,li,td,th{font-size:30px;line-height:1.38}
-.lead{font-size:38px;line-height:1.35;color:var(--ink-2)}
-.muted{color:var(--muted)}
-.small{font-size:24px}
-.mark{background:linear-gradient(transparent 55%,var(--marker) 55%);padding:0 4px}
-.eyebrow{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-2);font-weight:700;margin:0 0 18px}
-.row{display:flex;gap:56px;flex:1;min-height:0}
-.col{flex:1;min-width:0}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px 34px}
-.phone{height:820px;aspect-ratio:390/844;border-radius:46px;border:12px solid #1d2a29;overflow:hidden;background:#fff;box-shadow:0 30px 60px -25px rgba(29,42,41,.45);flex:none}
-.phone img{width:100%;display:block}
-.phone.sm{height:640px;border-width:10px;border-radius:38px}
-.ph{background:var(--marker-soft);border:3px dashed #b48a1c;border-radius:16px;padding:18px 24px;color:#6b4d00}
-.big{font-size:124px;font-weight:800;line-height:1;color:var(--teal);letter-spacing:-.03em}
-.big.coral{color:var(--coral)}
-.src{font-size:22px;color:var(--muted);margin-top:10px}
-.stat{display:flex;flex-direction:column;gap:8px}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:14px 18px;border-bottom:2px solid var(--line);vertical-align:top}
-th{font-size:26px;color:var(--muted);font-weight:600}
-td.yes{color:var(--green);font-weight:700}
-td.ours{background:var(--teal-soft)}
-.pill{display:inline-block;padding:6px 18px;border-radius:99px;font-size:24px;font-weight:700}
-.p-ok{background:var(--green-soft);color:var(--green)}
-.p-q{background:var(--marker-soft);color:#6b4d00}
-.p-f{background:#e1e6f3;color:var(--indigo)}
-.p-n{background:var(--coral-soft);color:var(--coral)}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid4 .card{padding:22px 26px}
-.flow{display:flex;align-items:flex-start;gap:20px}
-.flow .step{display:flex;flex-direction:column;align-items:center;gap:16px}
-.flow .cap{font-size:26px;line-height:1.3;text-align:center;max-width:330px}
-.arrow{font-size:64px;color:var(--teal);align-self:center;margin-top:-90px}
-.feat{display:flex;gap:22px;align-items:flex-start;margin-bottom:34px}
-.feat .n{flex:none;width:62px;height:62px;border-radius:50%;background:var(--teal);color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.feat h3{margin:4px 0 6px}
-.feat p{margin:0;color:var(--ink-2)}
-.box{border:3px solid var(--teal);border-radius:20px;padding:22px 26px;background:var(--card)}
-.box h3{color:var(--teal);font-size:30px}
-.box p,.box li{font-size:25px;margin:0}
-.box ul{margin:0;padding-left:26px}
-.zone{border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:18px}
-.z-ai{background:var(--paper-2)}
-.z-dev{background:var(--teal-soft)}
-.zone .ztitle{font-size:28px;font-weight:800;color:var(--teal)}
-.metric td:first-child{width:52%}
-.metric td b{font-size:34px;color:var(--teal)}
-ul.clean{list-style:none;padding:0;margin:0}
-ul.clean li{padding-left:40px;position:relative;margin-bottom:14px}
-ul.clean li:before{content:"";position:absolute;left:0;top:14px;width:18px;height:18px;border-radius:50%;background:var(--teal-2)}
-ul.clean.warn li:before{background:var(--coral)}
-ul.clean.next li:before{background:var(--marker)}
-.hyp{font-size:20px;font-weight:700;color:#6b4d00;background:var(--marker-soft);border-radius:8px;padding:2px 10px;vertical-align:middle;margin-left:8px}
-.logo{display:inline-flex;align-items:center;gap:22px}
-.logo i{width:96px;height:96px;border-radius:24px;background:var(--teal);display:inline-flex;align-items:center;justify-content:center;color:var(--marker);font-style:normal;font-size:58px;font-weight:900}
-</style>
-<style>
-.tag{display:inline-block;font-size:22px;font-weight:800;letter-spacing:.06em;padding:4px 14px;border-radius:10px;background:var(--marker-soft);color:#6b4d00;margin-left:12px;vertical-align:middle}
-.trio{display:flex;gap:34px;align-items:flex-start;justify-content:center}
-.trio .step{display:flex;flex-direction:column;align-items:center;gap:14px}
-.trio .cap{font-size:30px;line-height:1.25;text-align:center;max-width:400px;margin:0}
-.timeline{display:flex;gap:18px;margin-top:8px}
-.timeline .t{flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:26px 26px 30px}
-.timeline .t b{display:block;font-size:24px;color:var(--teal-2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.timeline .t p{font-size:29px;margin:0}
-.cmp td,.cmp th{padding:13px 18px;font-size:30px}
-.big4 .box p,.box.big4 p{font-size:29px;line-height:1.3}.big4 .box h3,.box.big4 h3{font-size:34px}
-.appx{position:absolute;right:110px;top:40px;font-size:22px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.dark{background:var(--deep);color:#fff}
+.dark .kick{color:var(--mint)}
+.kick{font-family:Inter;font-weight:800;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2);margin:0 0 26px}
+h1,h2{font-family:Unbounded,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;margin:0}
+h1{font-size:118px;line-height:1.02}
+h2{font-size:70px;line-height:1.08}
+.lead{font-size:40px;line-height:1.36;color:var(--ink2);margin:0}
+.dark .lead{color:#cfe7e2}
+.hl{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 6px}
+.dark .hl{background:none;color:var(--sun)}
+.num{position:absolute;right:64px;bottom:44px;font-size:24px;color:var(--muted);font-weight:600}
+.dark .num{color:#7fb1a8}
+.foot{position:absolute;left:120px;bottom:44px;font-size:24px;color:var(--muted);font-weight:600}
+.foot b{color:var(--teal)} .dark .foot{color:#7fb1a8} .dark .foot b{color:var(--mint)}
+.ph{flex:none;border:14px solid #0d1a19;border-radius:54px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.ph img{display:block;width:100%}
+.dark .ph{border-color:#000;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+.src{font-size:22px;color:var(--muted);margin-top:14px}
+.dark .src{color:#86b3ab}
+.pill{display:inline-block;font-weight:800;border-radius:99px;padding:10px 24px;font-size:28px}
+.logo{display:inline-flex;align-items:center;gap:26px}
+.logo i{width:110px;height:110px;border-radius:28px;background:var(--sun);color:var(--deep);font-style:normal;font-family:Unbounded;font-size:66px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.logo span{font-family:Unbounded;font-weight:800;font-size:110px;letter-spacing:-.03em}
+.ph-tag{position:absolute;font-size:24px;font-weight:800;padding:10px 18px;border-radius:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.step{display:flex;flex-direction:column;align-items:center;gap:22px}
+.step .cap{font-size:32px;font-weight:700;text-align:center;max-width:420px;line-height:1.25}
+.step .cap small{display:block;font-size:25px;font-weight:500;color:var(--muted);margin-top:6px}
+.dark .step .cap small{color:#a9cfc8}
+.bn{display:inline-flex;width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:30px;align-items:center;justify-content:center;margin-right:14px;vertical-align:middle}
+.dark .bn{background:var(--sun);color:var(--deep)}
+.cell{border-radius:28px;padding:34px 36px;display:flex;flex-direction:column;gap:12px}
+.cell b{font-family:Unbounded;font-size:40px;line-height:1.1}
+.cell p{margin:0;font-size:28px;line-height:1.3}
+.big{font-family:Unbounded;font-weight:800;line-height:.95;letter-spacing:-.04em}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:32px}
+table.cmp th{font-size:26px;font-weight:700;color:var(--muted);text-align:center;padding:0 16px 18px}
+table.cmp th:first-child{text-align:left}
+table.cmp td{padding:22px 16px;border-top:2px solid var(--line);text-align:center;font-weight:600}
+table.cmp td:first-child{text-align:left;font-weight:700}
+table.cmp td.us{background:var(--mint-soft);color:var(--teal);font-weight:800}
+table.cmp tr:first-child td.us{border-top-left-radius:0}
+.no{color:#b8b0a1;font-size:40px;line-height:1}
+.yes{color:var(--teal);font-size:40px;line-height:1}
+.kpi{display:flex;flex-direction:column;gap:8px}
+.kpi .big{font-size:120px;color:var(--sun)}
+.kpi p{margin:0;font-size:30px;line-height:1.3;color:#d5ebe6}
+.tl{display:flex;gap:18px}
+.tl div{flex:1;background:var(--card);border-radius:22px;padding:26px 26px 30px;border:2px solid var(--line)}
+.tl b{display:block;font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal2);margin-bottom:10px}
+.tl p{margin:0;font-size:29px;line-height:1.3;font-weight:600}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.team .card{flex:1 1 40%}
+.team .card,.mcard{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:26px;padding:30px 34px}
+.team h3{font-family:Unbounded;font-size:44px;margin:0 0 8px !important;color:#fff}
+.team .card p{margin:0;font-size:30px !important;color:#cfe7e2}
+.mt td{padding:16px 10px;border-bottom:2px solid var(--line);font-size:30px;vertical-align:top}
+.mt td:last-child{font-family:Unbounded;font-weight:800;color:var(--teal);white-space:nowrap;text-align:right}
 </style>
 </head>
 <body>
 
-
-<!-- 1. Title -->
-<section class="slide">
-  <div class="row" style="align-items:center">
-    <div class="col">
-      <p class="eyebrow">Órleu Hack 2026 · Кейс 3 «Читать и понимать» · финал</p>
-      <div class="logo" style="margin-bottom:34px"><i>І</i><span style="font-size:120px;font-weight:800;letter-spacing:-.03em">Ізден</span></div>
-      <h1 style="font-size:70px">Сначала <span class="mark">докажи</span> —<br>потом ответь</h1>
-      <p class="lead">Офлайн-тренажёр для 7–9 классов сельских школ: чтение и математическая грамотность на казахском и русском. Отличает понимание от угадывания и говорит учителю, какую ошибку делает класс.</p>
-      <p style="font-size:36px;margin-top:34px"><b style="color:var(--teal)">izden.vercel.app</b> &nbsp;·&nbsp; работает в режиме полёта</p>
-      [[if team]]<p style="font-size:30px;margin-top:10px;color:var(--ink-2)">Команда «{{t:team}}»[[if members_names]] · {{t:members_names}}[[/if]]</p>[[/if]]
+<!-- 1. Cover -->
+<section class="slide dark" style="display:flex;align-items:center;gap:80px">
+  <div style="flex:1">
+    <p class="kick">Órleu Hack 2026 · кейс 3 «Читать и понимать»</p>
+    <div class="logo" style="margin-bottom:44px"><i>І</i><span>Ізден</span></div>
+    <h1 style="font-size:92px">Сначала <span class="hl">докажи</span>,<br>потом ответь</h1>
+    <p class="lead" style="margin-top:40px;max-width:900px">Тренажёр чтения и математики для 7–9 классов сельских школ. Отличает «понял» от «угадал» — и работает без интернета.</p>
+    <div style="display:flex;gap:16px;margin-top:44px;flex-wrap:wrap">
+      <span class="pill" style="background:var(--sun);color:var(--deep)">✈ без интернета</span>
+      <span class="pill" style="background:rgba(255,255,255,.12)">қазақша · русский</span>
+      <span class="pill" style="background:rgba(255,255,255,.12)">izden.vercel.app</span>
     </div>
-    <div class="phone"><img src="{{IMG:shots_hi/s07_q1_highlight.png}}" alt=""></div>
   </div>
+  <div class="ph" style="width:420px;transform:rotate(3deg);margin-right:30px"><img src="{{IMG:shots_deck/q1_trap.png}}" alt=""></div>
   <span class="num">1</span>
 </section>
 
 <!-- 2. Problem -->
-<section class="slide">
-  <p class="eyebrow">Проблема и для кого она важна</p>
-  <h2 style="margin-bottom:30px">Двое из трёх 15-летних не могут найти в тексте нужное и сделать вывод</h2>
-  <div class="row" style="gap:40px;flex:none">
-    <div class="col card stat"><span class="big coral">36%</span><p>достигли базового 2-го уровня по чтению (ОЭСР — 69%); балл 385 против 461. С 2009 года не растёт: 390 → 385</p><p class="src">PISA 2025, OECD Country Note Kazakhstan</p></div>
-    <div class="col card stat"><span class="big coral">77,9%</span><p>сельских 15-летних ниже уровня 2 по чтению (город — 60,2%); разрыв 37 баллов</p><p class="src">PISA-2022, национальный отчёт МП РК / «Талдау»</p></div>
-    <div class="col card stat"><span class="big coral" style="font-size:110px">125</span><p>школ без интернета; высокоскоростной — только в 81%. Телефон на уроке — только по заданию педагога (приказ 282-НҚ)</p><p class="src">МЦРИАП (Kapital.kz); МП РК (24.kz); zakon.kz</p></div>
-  </div>
-  <p style="font-size:36px;margin:40px 0 0">Тест с выбором ответа <b>не отличает понимание от угадывания</b> и не говорит учителю, <span class="mark">какую именно ошибку</span> делает класс. Онлайн-репетиторы в селе работают нестабильно.</p>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">2</span>
-</section>
-
-<!-- 3. Solution -->
-<section class="slide">
-  <p class="eyebrow">Решение</p>
-  <h2 style="margin-bottom:20px">Три вещи, которых нет в обычном тесте</h2>
-  <div class="row" style="align-items:center;gap:40px">
-    <div class="col">
-      <div class="feat"><span class="n">1</span><div><h3>Сначала доказательство, потом ответ</h3><p>Ученик нажимает предложение или строку таблицы. Четыре итога: <span class="pill p-ok">понял</span> <span class="pill p-q">угадал? докажи</span> <span class="pill p-f">нашёл, но вывел неверно</span> <span class="pill p-n">не нашёл</span></p></div></div>
-      <div class="feat"><span class="n">2</span><div><h3>Ловушка по имени + подсказка-шаг</h3><p>У каждого неверного варианта — тип ошибки и объяснение. Модель навыков подбирает следующий текст под самый слабый навык.</p></div></div>
-      <div class="feat"><span class="n">3</span><div><h3>Учитель: QR без сети → «что делать завтра»</h3><p>Кто отвечает верно без доказательства, главная ловушка класса, приём на 10 минут и печатный лист для детей без телефона.</p></div></div>
+<section class="slide" style="display:flex;flex-direction:column">
+  <p class="kick">Проблема</p>
+  <div style="display:flex;gap:90px;align-items:flex-start;flex:1">
+    <div style="flex:1.15">
+      <div class="big" style="font-size:330px;color:var(--coral)">36%</div>
+      <p class="lead" style="font-size:46px;margin-top:20px;color:var(--ink)"><b>казахстанских 15-летних</b> достигли базового уровня чтения. В среднем по ОЭСР — 69%. С 2009 года почти не меняется.</p>
+      <p class="src">PISA 2025, OECD Country Note Kazakhstan</p>
     </div>
-    <div class="phone" style="height:780px"><img src="{{IMG:shots_hi/s06_q1_trap.png}}" alt=""></div>
-    <div class="phone" style="height:780px"><img src="{{IMG:shots_hi/t05_trapcard.png}}" alt=""></div>
-  </div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">3</span>
-</section>
-
-<!-- 4. Demo (backup if live demo fails) -->
-<section class="slide">
-  <p class="eyebrow">Демонстрация · вживую, телефон в режиме полёта</p>
-  <h2 style="margin-bottom:22px">Угадал → докажи → ловушка класса → приём на завтра</h2>
-  <div class="flow">
-    <div class="step"><div class="phone sm" style="height:610px"><img src="{{IMG:shots_hi/s06_q1_trap.png}}" alt=""></div><p class="cap"><b>1.</b> Место верное, вывод неверный — ловушка «не та колонка»</p></div>
-    <span class="arrow">→</span>
-    <div class="step"><div class="phone sm" style="height:610px"><img src="{{IMG:shots_hi/s09_q2_prove.png}}" alt=""></div><p class="cap"><b>2.</b> Ответ верный, доказательства нет: «Угадал? Докажи»</p></div>
-    <span class="arrow">→</span>
-    <div class="step"><div class="phone sm" style="height:610px"><img src="{{IMG:shots_hi/t02_scanned.png}}" alt=""></div><p class="cap"><b>3.</b> QR ученика → телефон учителя, без интернета</p></div>
-    <span class="arrow">→</span>
-    <div class="step"><div class="phone sm" style="height:610px"><img src="{{IMG:shots_hi/t05_trapcard.png}}" alt=""></div><p class="cap"><b>4.</b> «Что делать завтра»: приём на 10 минут + мини-лист</p></div>
-  </div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">4</span>
-</section>
-
-<!-- 5. New since the online stage -->
-<section class="slide">
-  <p class="eyebrow">Тот же механизм — шире · добавлено к финалу</p>
-  <h2 style="margin-bottom:18px">Математика, два языка в каждом тексте и свой словарь</h2>
-  <div class="trio">
-    <div class="step"><div class="phone sm" style="height:670px"><img src="{{IMG:shots_new/m1_math_trap.png}}" alt=""></div><p class="cap"><b>Математика</b><br>50 задач, 5 тем</p></div>
-    <div class="step"><div class="phone sm" style="height:670px"><img src="{{IMG:shots_new/w1_word_kk.png}}" alt=""></div><p class="cap"><b>Перевод слова</b><br>по нажатию, без интернета</p></div>
-    <div class="step"><div class="phone sm" style="height:670px"><img src="{{IMG:shots_new/w2_twin_ru.png}}" alt=""></div><p class="cap"><b>Второй язык</b><br>тот же текст, те же ответы</p></div>
-    <div class="step"><div class="phone sm" style="height:670px"><img src="{{IMG:shots_new/d2_dict_card.png}}" alt=""></div><p class="cap"><b>Свой словарь</b><br>повторение карточками</p></div>
-  </div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">5</span>
-</section>
-
-<!-- 6. AI -->
-<section class="slide">
-  <p class="eyebrow">Где ИИ · честно</p>
-  <h2 style="margin-bottom:34px">ИИ готовит и проверяет задания до урока.<br>Онлайн — помогает, но не говорит ответ</h2>
-  <div class="row" style="gap:36px">
-    <div class="zone z-ai" style="flex:1.2">
-      <span class="ztitle">До урока (Claude)</span>
-      <div class="grid4 big4">
-        <div class="box"><h3>Пишет</h3><p>36 текстов и 50 задач из жизни села, kk и ru</p></div>
-        <div class="box"><h3>Решает вслепую</h3><p><b>165/165</b> · переводы <b>81/81, 84/84</b> · математика <b>150/150</b></p></div>
-        <div class="box"><h3>Редактирует</h3><p>10 из 36 текстов вернул на правку</p></div>
-        <div class="box"><h3>ИИ-ученики</h3><p>калибруют сложность (симуляция, не дети)</p></div>
-      </div>
-    </div>
-    <div class="zone z-dev" style="flex:1">
-      <span class="ztitle">На телефоне ученика</span>
-      <div class="box big4"><h3>Без сети</h3><p>банк заданий, словарь и модель навыков — в телефоне</p></div>
-      <div class="box big4"><h3>ИИ-помощник</h3><p>до конца вопроса не видит ключ — ответ не выдаст</p></div>
-      <div class="box big4"><h3>Перевод в контексте</h3><p>слова, которого нет в словаре</p></div>
+    <div style="flex:.85;display:flex;flex-direction:column;gap:30px;padding-top:30px">
+      <div><div class="big" style="font-size:120px;color:var(--ink)">77,9%</div><p class="lead" style="font-size:32px">сельских школьников ниже базового уровня (город — 60,2%)</p><p class="src">PISA-2022, нацотчёт МП РК / «Талдау»</p></div>
+      <div><div class="big" style="font-size:120px;color:var(--ink)">125</div><p class="lead" style="font-size:32px">школ без интернета. Телефон на уроке — только по заданию учителя</p><p class="src">МЦРИАП; приказ 282-НҚ</p></div>
     </div>
   </div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">6</span>
+  <div style="background:var(--deep);color:#fff;border-radius:26px;padding:30px 40px;font-size:38px;font-weight:700;margin-top:20px">А обычный тест показывает учителю только <span style="color:var(--sun)">«сколько верных»</span> — но не какую ошибку делает класс.</div>
+  <span class="num">2</span>
 </section>
 
-<!-- 7. Comparison -->
+<!-- 3. Insight: understood or guessed -->
+<section class="slide dark" style="display:flex;gap:90px;align-items:center">
+  <div style="flex:1">
+    <p class="kick">Идея</p>
+    <h2 style="font-size:82px">Ответ верный.<br>Но он <span class="hl">понял</span><br>или <span class="hl">угадал</span>?</h2>
+    <p class="lead" style="margin-top:44px">В Ізден ученик сначала нажимает в тексте место, где ответ, — и только потом выбирает вариант. Две проверки дают четыре итога.</p>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="cell" style="background:#2f7a4b"><b>Понял</b><p>ответ верный, доказательство верное</p></div>
+    <div class="cell" style="background:var(--sun);color:var(--deep)"><b>Угадал?</b><p>ответ верный, доказательство не там — «докажи»</p></div>
+    <div class="cell" style="background:var(--indigo)"><b>Нашёл, но вывел неверно</b><p>место верное — Ізден называет ловушку</p></div>
+    <div class="cell" style="background:var(--coral)"><b>Не нашёл</b><p>подсказка-шаг, а не готовый ответ</p></div>
+  </div>
+  <span class="num">3</span>
+</section>
+
+<!-- 4. How it works -->
 <section class="slide">
-  <p class="eyebrow">Чем отличается от существующих</p>
-  <h2 style="margin-bottom:22px">Сравнение</h2>
+  <p class="kick">Как это работает у ученика</p>
+  <h2 style="margin-bottom:36px">Ошибка — это урок, а не минус</h2>
+  <div style="display:flex;justify-content:space-around;align-items:flex-start">
+    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q1_trap.png}}" alt=""></div><p class="cap"><span class="bn">1</span>Ловушка по имени<small>и подсказка-шаг, а не ответ</small></p></div>
+    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q2_guessed.png}}" alt=""></div><p class="cap"><span class="bn">2</span>«Угадал? Докажи»<small>верный ответ без доказательства не засчитан</small></p></div>
+    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q2_proved.png}}" alt=""></div><p class="cap"><span class="bn">3</span>Доказано<small>следующий текст — под самый слабый навык</small></p></div>
+  </div>
+  <span class="num">4</span>
+</section>
+
+<!-- 5. Teacher -->
+<section class="slide dark" style="display:flex;gap:90px;align-items:center">
+  <div style="flex:1">
+    <p class="kick">Что видит учитель</p>
+    <h2 style="font-size:66px">Не «сколько верных», а <span class="hl">какую ошибку</span> делает класс</h2>
+    <div class="kpi" style="margin-top:46px"><span class="big">24%</span><p>верных ответов класса даны без доказательства — обычный тест засчитал бы их как понимание</p></div>
+    <p class="lead" style="margin-top:36px;font-size:32px">Результаты — по QR-коду с телефонов учеников, без интернета. Дальше — готовый приём на 10 минут и лист для печати.</p>
+  </div>
+  <div class="ph" style="width:360px"><img src="{{IMG:shots_deck/teacher.png}}" alt=""></div>
+  <div class="ph" style="width:360px"><img src="{{IMG:shots_deck/tomorrow.png}}" alt=""></div>
+  <span class="num">5</span>
+</section>
+
+<!-- 6. Demo -->
+<section class="slide" style="display:flex;flex-direction:column">
+  <p class="kick">Демонстрация · вживую, телефон в режиме полёта</p>
+  <h2 style="margin-bottom:30px">Покажем на телефоне</h2>
+  <div style="display:flex;gap:50px;align-items:center;flex:1">
+    <div class="ph" style="width:340px"><img src="{{IMG:shots_deck/home.png}}" alt=""></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:34px;padding-left:30px">
+      <p class="lead" style="color:var(--ink);font-size:44px;font-weight:600"><span class="bn">1</span>Офлайн: сайт открыт один раз — дальше всё без сети</p>
+      <p class="lead" style="color:var(--ink);font-size:44px;font-weight:600"><span class="bn">2</span>Ловушка и подсказка — расписание автобуса</p>
+      <p class="lead" style="color:var(--ink);font-size:44px;font-weight:600"><span class="bn">3</span>«Угадал? Докажи» — и доказательство в тексте</p>
+      <p class="lead" style="color:var(--ink);font-size:44px;font-weight:600"><span class="bn">4</span>Перевод слова и математика — тот же принцип</p>
+      <p class="lead" style="color:var(--ink);font-size:44px;font-weight:600"><span class="bn">5</span>Экран учителя: 24% и «что делать завтра»</p>
+    </div>
+  </div>
+  <span class="num">6</span>
+</section>
+
+<!-- 7. Wider -->
+<section class="slide">
+  <p class="kick">Тот же механизм — шире</p>
+  <h2 style="margin-bottom:36px;font-size:60px">Математика, два языка, свой словарь</h2>
+  <div style="display:flex;justify-content:space-around">
+    <div class="step"><div class="ph" style="width:265px"><img src="{{IMG:shots_new/m1_math_trap.png}}" alt=""></div><p class="cap">Математика<small>50 задач · сначала данные из условия</small></p></div>
+    <div class="step"><div class="ph" style="width:265px"><img src="{{IMG:shots_new/w1_word_kk.png}}" alt=""></div><p class="cap">Перевод слова<small>по нажатию, без интернета</small></p></div>
+    <div class="step"><div class="ph" style="width:265px"><img src="{{IMG:shots_new/w2_twin_ru.png}}" alt=""></div><p class="cap">Второй язык<small>тот же текст, те же ответы</small></p></div>
+    <div class="step"><div class="ph" style="width:265px"><img src="{{IMG:shots_new/d2_dict_card.png}}" alt=""></div><p class="cap">Свой словарь<small>повторение карточками</small></p></div>
+  </div>
+  <span class="num">7</span>
+</section>
+
+<!-- 8. AI -->
+<section class="slide dark">
+  <p class="kick">Где ИИ · честно</p>
+  <h2 style="margin-bottom:60px">ИИ готовит задания до урока.<br>Онлайн — помогает, но <span class="hl">не говорит ответ</span></h2>
+  <div style="display:flex;gap:30px">
+    <div class="mcard" style="flex:1"><div class="big" style="font-size:96px;color:var(--sun)">165/165</div><p class="lead" style="font-size:30px;margin-top:14px">вопросов по чтению другой ИИ решил вслепую — совпали с ключом</p></div>
+    <div class="mcard" style="flex:1"><div class="big" style="font-size:96px;color:var(--sun)">150/150</div><p class="lead" style="font-size:30px;margin-top:14px">задач по математике — на каждом языке; переводы 81/81 и 84/84</p></div>
+    <div class="mcard" style="flex:1"><div class="big" style="font-size:96px;color:var(--mint)">0</div><p class="lead" style="font-size:30px;margin-top:14px">правильных ответов видит ИИ-помощник, пока вопрос не решён, — выдать ответ ему нечем</p></div>
+  </div>
+  <p class="lead" style="margin-top:50px;font-size:32px">Без интернета на телефоне работают банк заданий, словарь и модель навыков. Генерации перед ребёнком нет.</p>
+  <span class="num">8</span>
+</section>
+
+<!-- 9. Comparison -->
+<section class="slide">
+  <p class="kick">Чем отличается</p>
+  <h2 style="margin-bottom:44px">Тест говорит «сколько». Ізден — «почему»</h2>
   <table class="cmp">
-    <tr><th></th><th>Сборники и обычные тесты</th><th>Онлайн-репетиторы с ИИ</th><th>Ізден</th></tr>
-    <tr><td><b>Без интернета</b></td><td>бумага — да, онлайн — нет</td><td>нужен постоянный интернет</td><td class="ours yes">да, после одного открытия</td></tr>
-    <tr><td><b>Понял или угадал</b></td><td>нет</td><td>частично</td><td class="ours yes">доказательство + 4 итога</td></tr>
-    <tr><td><b>Объяснение ошибки</b></td><td>общий ключ</td><td>да, но может ошибиться или выдать ответ</td><td class="ours yes">ловушка + проверенное объяснение</td></tr>
-    <tr><td><b>Картина класса</b></td><td>вручную</td><td>обычно нет</td><td class="ours yes">QR → навыки, ловушки, приём на завтра</td></tr>
-    <tr><td><b>Казахский и русский</b></td><td>отдельные сборники</td><td>без проверки</td><td class="ours yes">каждый текст на двух языках + перевод слова</td></tr>
-    <tr><td><b>Стоимость на ученика</b></td><td>печать</td><td>подписка или токены</td><td class="ours yes">0 ₸ — сайт без сервера</td></tr>
+    <tr><th></th><th>Обычный тест</th><th>Онлайн-репетитор с ИИ</th><th style="color:var(--teal)">Ізден</th></tr>
+    <tr><td>Отличает «понял» от «угадал»</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Называет ошибку и даёт шаг, а не ответ</td><td><span class="no">✕</span></td><td>иногда</td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Картина класса и приём на завтра</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Работает без интернета</td><td>только бумага</td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Стоимость для школы</td><td>печать</td><td>подписка</td><td class="us">0 ₸</td></tr>
   </table>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">7</span>
+  <span class="num">9</span>
 </section>
 
-<!-- 8. Launch in Kazakhstan -->
-<section class="slide">
-  <p class="eyebrow">Как запустить в Казахстане</p>
-  <h2 style="margin-bottom:28px">Пользователи · стоимость · первые шаги</h2>
-  <div class="row" style="gap:36px;flex:none">
-    <div class="col card"><h3>Пользователи</h3><p style="margin:0">Ученики 7–9 классов (≈ 1,06 млн), прежде всего сельские школы (67% школ, 2 654 малокомплектные). Канал — учитель: урок по заданию педагога (282-НҚ), домашняя практика, подготовка к «PISA для школ».</p></div>
-    <div class="col card"><h3>Стоимость</h3><p style="margin:0"><b>0 ₸</b> за сервер и <b>0 МБ</b> трафика после первого открытия; без смартфона — печатный лист. Платит район или методкабинет: «пакет района» — новые тексты, вычитка, печать, ≈ 100 тыс. ₸ в год за школу <span class="hyp">гипотеза</span></p></div>
+<!-- 10. Launch -->
+<section class="slide" style="display:flex;flex-direction:column">
+  <p class="kick">Как запустить в Казахстане</p>
+  <h2 style="margin-bottom:46px">Масштабируется как ссылка, а не как сервер</h2>
+  <div style="display:flex;gap:30px">
+    <div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:36px"><div class="big" style="font-size:96px;color:var(--teal)">1,06 млн</div><p class="lead" style="font-size:30px;margin-top:12px">учеников 7–9 классов; 67% школ — в сёлах. Канал — учитель</p></div>
+    <div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:36px"><div class="big" style="font-size:96px;color:var(--teal)">0 ₸</div><p class="lead" style="font-size:30px;margin-top:12px">сервер и трафик для школы. Нет телефона — печатный лист</p></div>
+    <div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:36px"><div class="big" style="font-size:96px;color:var(--teal)">район</div><p class="lead" style="font-size:30px;margin-top:12px">платит за пакет текстов и вычитку ≈ 100 тыс. ₸ в год за школу (гипотеза)</p></div>
   </div>
-  <p class="lead" style="margin:34px 0 18px;font-size:34px">Уже готово к запуску: сайт работает сейчас · печатный лист с ключом · отчёт учителю по QR · протокол пилота</p>
-  <div class="timeline">
-    <div class="t"><b>Неделя 1–2</b><p>Вычитка казахских текстов учителем-носителем</p></div>
-    <div class="t"><b>Месяц 1</b><p>Пилот: 2 сельские школы, 7–9 классы, тест до и после (протокол готов, docs/PILOT.md)</p></div>
-    <div class="t"><b>Месяц 2–3</b><p>Пересчёт модели навыков на реальных ответах, новые тексты под ловушки класса</p></div>
-    <div class="t"><b>Дальше</b><p>10 школ района через методкабинет → область</p></div>
-  </div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">8</span>
-</section>
-
-<!-- 9. Team -->
-<section class="slide">
-  <p class="eyebrow">Команда и роли</p>
-  <h2>[[if team]]«{{t:team}}»[[else]]Команда[[/if]]</h2>
-  [[if members_line]]<div class="row" style="flex:none;flex-wrap:wrap;gap:30px">{{t:members_cards}}</div>[[else]]<div class="ph"><p style="margin:0">Впишите имена и роли в submission/team.json (members) и пересоберите: python3 tools/build_slides.py</p></div>[[/if]]
-  <div class="card" style="margin-top:34px;border-color:var(--teal)"><h3>Чем сделано</h3><p style="margin:0">Claude Code и Claude (Anthropic): код, генерация, слепая проверка и переводы заданий · OpenRouter — онлайн ИИ-помощник · Vercel — хостинг · jsQR, qrcode-generator. Код открыт: <b>{{t:code_url}}</b></p></div>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">9</span>
-</section>
-
-<!-- 10. Close -->
-<section class="slide">
-  <div class="row" style="align-items:center">
-    <div class="col">
-      <div class="logo" style="margin-bottom:30px"><i>І</i><span style="font-size:110px;font-weight:800;letter-spacing:-.03em">Ізден</span></div>
-      <h1 style="font-size:66px">Не «сколько верных»,<br>а <span class="mark">понял или угадал</span></h1>
-      [[if pilot.n]]<div class="card" style="border-color:var(--teal);margin:0 0 22px"><p style="margin:0;font-size:30px"><b>Проверка с учениками[[if pilot.date]] {{t:pilot.date}}[[/if]]:</b> {{t:pilot.n}} чел.[[if pilot.understood_mechanic_pct]] · поняли «сначала докажи» без подсказки — <b>{{t:pilot.understood_mechanic_pct}}</b>[[/if]][[if pilot.guessed_pct]] · верно без доказательства — <b>{{t:pilot.guessed_pct}}</b> ответов[[/if]][[if pilot.qr_first_try_pct]] · QR с первой попытки — <b>{{t:pilot.qr_first_try_pct}}</b>[[/if]][[if pilot.teacher_quote]]<br><i>«{{t:pilot.teacher_quote}}»</i>[[/if]]</p></div>[[/if]]
-      <p class="lead">Нам нужны учителя казахского и русского для вычитки и две сельские школы для пилота.</p>
-      <p style="font-size:44px;margin-top:30px;color:var(--teal)"><b>izden.vercel.app</b></p>
-    </div>
-    <div class="col" style="flex:.8">
-      <h3>Честно об ограничениях</h3>
-      <ul class="clean warn small">
-        [[if pilot.n]]<li>Проверили только удобство на {{t:pilot.n}} учениках, не эффект на навык; ИИ-ученики — имитация</li>[[else]]<li>Пилота на детях ещё не было; ИИ-ученики — имитация</li>[[/if]]
-        [[if kk_proofread.by]]<li>Казахские тексты демо ({{t:kk_proofread.texts}}) вычитал(а) носитель — {{t:kk_proofread.by}}; остальной банк проверял ИИ</li>[[else]]<li>Казахский текст, переводы и математику проверял ИИ — нужна вычитка носителем</li>[[/if]]
-        <li>Офлайн-словарь не видит контекста: у омонимов бывают ошибки</li>
-        <li>Прогресс хранится на телефоне ученика; учителю — копия через QR</li>
-      </ul>
-    </div>
+  [[if pilot.n]]<div style="margin-top:26px;background:var(--mint-soft);border-radius:22px;padding:22px 30px;font-size:30px;font-weight:600"><b>Уже проверили[[if pilot.date]] {{t:pilot.date}}[[/if]]:</b> {{t:pilot.n}} учеников[[if pilot.understood_mechanic_pct]] · поняли «сначала докажи» без подсказки — {{t:pilot.understood_mechanic_pct}}[[/if]][[if pilot.guessed_pct]] · верно без доказательства — {{t:pilot.guessed_pct}}[[/if]]</div>[[/if]]
+  <div class="tl" style="margin-top:auto">
+    <div><b>Неделя 1–2</b><p>Вычитка казахских текстов учителем</p></div>
+    <div><b>Месяц 1</b><p>Пилот: 2 сельские школы, тест до и после</p></div>
+    <div><b>Месяц 2–3</b><p>Модель навыков на реальных ответах</p></div>
+    <div><b>Дальше</b><p>10 школ района → область</p></div>
   </div>
   <span class="num">10</span>
 </section>
 
-<!-- Appendix: evidence -->
+<!-- 11. Team + close -->
+<section class="slide dark" style="display:flex;flex-direction:column">
+  <p class="kick">Команда</p>
+  <div class="team">{{t:members_cards}}</div>
+  <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
+    <div>
+      <h2 style="font-size:76px">Не «сколько верных»,<br>а <span class="hl">понял или угадал</span></h2>
+      <p class="lead" style="margin-top:26px;font-size:34px">Нужны учителя для вычитки и две сельские школы для пилота.</p>
+    </div>
+    <div style="text-align:right"><div class="logo"><i style="width:84px;height:84px;font-size:50px;border-radius:22px">І</i><span style="font-size:72px">Ізден</span></div><p style="font-size:34px;font-weight:800;color:var(--sun);margin:16px 0 0">izden.vercel.app</p></div>
+  </div>
+  <span class="num">11</span>
+</section>
+
+<!-- 12. Appendix -->
 <section class="slide">
-  <span class="appx">Приложение · для вопросов</span>
-  <p class="eyebrow">Что проверено (воспроизводимо: evals/, scripts/)</p>
-  <h2 style="margin-bottom:26px">Метрики</h2>
-  <table class="metric">
-    <tr><td>Чтение: слепое решение банка другим ИИ, без ключа</td><td><b>165 / 165</b></td></tr>
-    <tr><td>Переводы текстов: слепое решение (kk / ru)</td><td><b>81 / 81 · 84 / 84</b></td></tr>
-    <tr><td>Математика: 50 задач × 2 языка, слепое решение</td><td><b>150 / 150</b> на каждом языке</td></tr>
-    <tr><td>Угадывание по длине вариантов: лучшая стратегия</td><td><b>≈ 30–34%</b> (порог 35%; случайно 25–33%)</td></tr>
-    <tr><td>Модель навыков, 500 синтетических учеников: ошибка оценки после 40 вопросов</td><td><b>0,04</b> адаптивно против <b>0,07</b> (симуляция)</td></tr>
-    <tr><td>Офлайн-словарь: покрытие словоформ из заданий</td><td><b>ru 4 219 / 4 222 · kk 4 381 / 4 381</b></td></tr>
-  </table>
-  <p class="small muted" style="margin-top:18px">Аналоги: Bilimland — «Оқу сауаттылығы» для ЕНТ, офлайн в описании не упомянут; открытого банка НИШ по читательской грамотности не нашли (по открытым источникам). Почему метод: стратегии понимания прочитанного — +7 месяцев прогресса (EEF); в обычном классе эффект скромнее (d ≈ 0,19, Okkinga 2018) — поэтому меряем своим тестом до/после.</p>
-  <span class="brand"><b>Ізден</b> · izden.vercel.app</span><span class="num">11</span>
+  <p class="kick">Приложение · для вопросов</p>
+  <div style="display:flex;gap:70px">
+    <div style="flex:1.2">
+      <h2 style="font-size:52px;margin-bottom:24px">Что проверено</h2>
+      <table class="mt" style="width:100%;border-collapse:collapse">
+        <tr><td>Чтение: слепое решение банка другим ИИ</td><td>165/165</td></tr>
+        <tr><td>Переводы текстов (kk / ru)</td><td>81/81 · 84/84</td></tr>
+        <tr><td>Математика: 50 задач × 2 языка</td><td>150/150</td></tr>
+        <tr><td>Угадывание по длине вариантов (порог 35%)</td><td>30–34%</td></tr>
+        <tr><td>Модель навыков, 500 синт. учеников: ошибка после 40 вопросов</td><td>0,04 vs 0,07</td></tr>
+        <tr><td>Офлайн-словарь: покрытие словоформ</td><td>≈ 100%</td></tr>
+      </table>
+    </div>
+    <div style="flex:.8">
+      <h2 style="font-size:52px;margin-bottom:24px">Честно об ограничениях</h2>
+      <ul style="font-size:29px;line-height:1.4;padding-left:30px;margin:0">
+        [[if pilot.n]]<li>Проверили удобство на {{t:pilot.n}} учениках, не эффект на навык</li>[[else]]<li>Пилота на детях ещё не было; ИИ-ученики — имитация</li>[[/if]]
+        [[if kk_proofread.by]]<li>Казахские тексты демо вычитал(а) носитель — {{t:kk_proofread.by}}; остальное проверял ИИ</li>[[else]]<li>Казахский, переводы и математику проверял ИИ — нужна вычитка носителем</li>[[/if]]
+        <li>Офлайн-словарь не видит контекста: у омонимов бывают ошибки</li>
+        <li>Прогресс хранится на телефоне; учителю — копия по QR</li>
+      </ul>
+      <p class="src" style="margin-top:24px">Код открыт: {{t:code_url}} · Сделано с Claude Code (Anthropic), ИИ-помощник — OpenRouter, хостинг — Vercel</p>
+    </div>
+  </div>
+  <span class="num">12</span>
 </section>
 
 </body>
