@@ -21,21 +21,25 @@ class Rec:
         self.page, self.frames, self.marks = page, [], []
 
     async def start(self):
+        """Capture frames at device pixels (780x1688) with captureScreenshot in a loop: the screencast API gives only CSS-size frames."""
         FR.mkdir(parents=True, exist_ok=True)
         for f in FR.glob('*.jpg'):
             f.unlink()
         self.cdp = await self.page.context.new_cdp_session(self.page)
-        async def on_frame(p):
-            f = FR / f'{len(self.frames):05d}.jpg'
-            f.write_bytes(base64.b64decode(p['data']))
-            self.frames.append((time.monotonic(), f))
-            try:
-                await self.cdp.send('Page.screencastFrameAck', {'sessionId': p['sessionId']})
-            except Exception:
-                pass
-        self.cdp.on('Page.screencastFrame', lambda p: asyncio.ensure_future(on_frame(p)))
-        await self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 92, 'maxWidth': 780, 'maxHeight': 1688})
-        self.t0 = time.monotonic()
+        self.t0 = time.monotonic(); self.running = True
+        async def loop():
+            while self.running:
+                ts = time.monotonic()
+                try:
+                    v = await self.cdp.send('Page.getLayoutMetrics')
+                    vv = v['cssVisualViewport']
+                    r = await self.cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 88, 'clip': {'x': vv['pageX'], 'y': vv['pageY'], 'width': 390, 'height': 844, 'scale': 2}})
+                except Exception:
+                    await asyncio.sleep(0.02); continue
+                f = FR / f'{len(self.frames):05d}.jpg'
+                f.write_bytes(base64.b64decode(r['data']))
+                self.frames.append((ts, f))
+        self.task = asyncio.ensure_future(loop())
 
     def mark(self, key):
         self.marks.append([key, round(time.monotonic() - self.t0, 2)])
@@ -43,8 +47,8 @@ class Rec:
 
     async def stop(self):
         await asyncio.sleep(0.6)
-        await self.cdp.send('Page.stopScreencast')
-        await asyncio.sleep(0.3)
+        self.running = False
+        await self.task
         dur = time.monotonic() - self.t0
         fr = [(max(0, ts - self.t0), f) for ts, f in self.frames]
         lines = []
@@ -198,9 +202,11 @@ async def main():
         # 7. teacher: class picture and what to do tomorrow
         await page.evaluate("location.hash = '#/teacher'"); await asyncio.sleep(1.0)
         r.mark('teacher')
-        await tap(page, '#demo', pause=1.6)
+        await tap(page, '#demo', pause=1.2)
+        await page.evaluate("document.querySelector('.kpi-guess')?.scrollIntoView({block: 'center', behavior: 'smooth'})")
+        await asyncio.sleep(3.0)
         await page.evaluate("window.scrollTo({top: document.querySelector('.class-table, table')?.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth'})")
-        await asyncio.sleep(2.4)
+        await asyncio.sleep(1.6)
         await page.evaluate("document.querySelector('a[href^=\"#/trap/\"]').scrollIntoView({block: 'center', behavior: 'smooth'})")
         await asyncio.sleep(2.0)
         r.mark('tomorrow')
