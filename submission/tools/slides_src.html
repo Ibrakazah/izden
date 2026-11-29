@@ -55,6 +55,7 @@ table.cmp td{padding:22px 16px;border-top:2px solid var(--line);text-align:cente
 table.cmp td:first-child{text-align:left;font-weight:700}
 table.cmp td.us{background:var(--mint-soft);color:var(--teal);font-weight:800}
 table.cmp tr:first-child td.us{border-top-left-radius:0}
+.cmp8 td{padding:9px 14px;font-size:27px;line-height:1.2}.cmp8 th{padding-bottom:12px}
 .no{color:#b8b0a1;font-size:40px;line-height:1}
 .yes{color:var(--teal);font-size:40px;line-height:1}
 .kpi{display:flex;flex-direction:column;gap:8px}
@@ -120,8 +121,8 @@ table.cmp tr:first-child td.us{border-top-left-radius:0}
   <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px">
     <div class="cell" style="background:#2f7a4b"><b>Понял</b><p>ответ верный, доказательство верное</p></div>
     <div class="cell" style="background:var(--sun);color:var(--deep)"><b>Угадал?</b><p>ответ верный, доказательство не там — «докажи»</p></div>
-    <div class="cell" style="background:var(--indigo)"><b>Нашёл, но вывел неверно</b><p>место верное — Ізден называет ловушку</p></div>
-    <div class="cell" style="background:var(--coral)"><b>Не нашёл</b><p>подсказка-шаг, а не готовый ответ</p></div>
+    <div class="cell" style="background:var(--indigo)"><b>Нашёл, но ошибся</b><p>место верное, вывод нет — Ізден объясняет, где ошибка</p></div>
+    <div class="cell" style="background:var(--coral)"><b>Не нашёл</b><p>подсказка, куда смотреть, а не готовый ответ</p></div>
   </div>
   <span class="num">3</span>
 </section>
@@ -129,11 +130,11 @@ table.cmp tr:first-child td.us{border-top-left-radius:0}
 <!-- 4. How it works -->
 <section class="slide">
   <p class="kick">Как это работает у ученика</p>
-  <h2 style="margin-bottom:36px">Ошибка — это урок, а не минус</h2>
+  <h2 style="margin-bottom:36px;font-size:62px">Не просто «неверно» — а где и почему</h2>
   <div style="display:flex;justify-content:space-around;align-items:flex-start">
-    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q1_trap.png}}" alt=""></div><p class="cap"><span class="bn">1</span>Ловушка по имени<small>и подсказка-шаг, а не ответ</small></p></div>
-    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q2_guessed.png}}" alt=""></div><p class="cap"><span class="bn">2</span>«Угадал? Докажи»<small>верный ответ без доказательства не засчитан</small></p></div>
-    <div class="step"><div class="ph" style="width:272px"><img src="{{IMG:shots_deck/q2_proved.png}}" alt=""></div><p class="cap"><span class="bn">3</span>Доказано<small>следующий текст — под самый слабый навык</small></p></div>
+    <div class="step"><div class="ph" style="width:250px"><img src="{{IMG:shots_deck/q1_trap.png}}" alt=""></div><p class="cap"><span class="bn">1</span>Объясняет ошибку<small>«ты смотрела время выезда, а нужно время прибытия»</small></p></div>
+    <div class="step"><div class="ph" style="width:250px"><img src="{{IMG:shots_deck/q2_guessed.png}}" alt=""></div><p class="cap"><span class="bn">2</span>Ловит угаданный ответ<small>ответ верный, но место в тексте не то — «докажи»</small></p></div>
+    <div class="step"><div class="ph" style="width:250px"><img src="{{IMG:shots_deck/q2_proved.png}}" alt=""></div><p class="cap"><span class="bn">3</span>Засчитывает доказанное<small>следующий текст — под самый слабый навык</small></p></div>
   </div>
   <span class="num">4</span>
 </section>
@@ -196,14 +197,17 @@ table.cmp tr:first-child td.us{border-top-left-radius:0}
 
 <!-- 9. Comparison -->
 <section class="slide">
-  <p class="kick">Чем отличается</p>
-  <h2 style="margin-bottom:44px">Тест говорит «сколько». Ізден — «почему»</h2>
-  <table class="cmp">
-    <tr><th></th><th>Обычный тест</th><th>Онлайн-репетитор с ИИ</th><th style="color:var(--teal)">Ізден</th></tr>
+  <p class="kick">Чем мы отличаемся</p>
+  <h2 style="margin-bottom:22px;font-size:58px">Тест говорит «сколько». Ізден — «почему»</h2>
+  <table class="cmp cmp8">
+    <tr><th></th><th>Обычный тест</th><th>ИИ-чат (ChatGPT и др.)</th><th style="color:var(--teal)">Ізден</th></tr>
     <tr><td>Отличает «понял» от «угадал»</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
-    <tr><td>Называет ошибку и даёт шаг, а не ответ</td><td><span class="no">✕</span></td><td>иногда</td><td class="us"><span class="yes">✓</span></td></tr>
-    <tr><td>Картина класса и приём на завтра</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
-    <tr><td>Работает без интернета</td><td>только бумага</td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Объясняет, почему ответ неверный</td><td><span class="no">✕</span></td><td>да, но может ошибиться</td><td class="us">проверенное объяснение</td></tr>
+    <tr><td>Не выдаёт готовый ответ — учит искать</td><td><span class="no">✕</span></td><td><span class="no">✕</span> сразу отвечает</td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Учитель видит ошибку всего класса</td><td>только баллы</td><td><span class="no">✕</span></td><td class="us">+ план урока на завтра</td></tr>
+    <tr><td>Работает без интернета и на бумаге</td><td>только бумага</td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Казахский и русский, перевод слова</td><td>отдельные сборники</td><td>без проверки</td><td class="us"><span class="yes">✓</span></td></tr>
+    <tr><td>Подбирает текст под слабый навык</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="us"><span class="yes">✓</span></td></tr>
     <tr><td>Стоимость для школы</td><td>печать</td><td>подписка</td><td class="us">0 ₸</td></tr>
   </table>
   <span class="num">9</span>
