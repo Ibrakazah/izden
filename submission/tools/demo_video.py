@@ -7,7 +7,10 @@ from playwright.async_api import async_playwright
 
 SITE = next((a for a in sys.argv[1:] if a.startswith('http')), 'https://izden.vercel.app')
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'build/demo'
+import os
+DESK = os.environ.get('DESK') == '1'
+VW, VH, DSF = (1440, 900, 4 / 3) if DESK else (390, 844, 2)
+OUT = ROOT / ('build/demo_desk' if DESK else 'build/demo')
 FR = OUT / 'frames'
 DATA = ROOT.parent / 'data'
 
@@ -33,7 +36,7 @@ class Rec:
                 try:
                     v = await self.cdp.send('Page.getLayoutMetrics')
                     vv = v['cssVisualViewport']
-                    r = await self.cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 88, 'clip': {'x': vv['pageX'], 'y': vv['pageY'], 'width': 390, 'height': 844, 'scale': 2}})
+                    r = await self.cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 85, 'clip': {'x': vv['pageX'], 'y': vv['pageY'], 'width': VW, 'height': VH, 'scale': DSF}})
                 except Exception:
                     await asyncio.sleep(0.02); continue
                 f = FR / f'{len(self.frames):05d}.jpg'
@@ -66,7 +69,7 @@ class Rec:
 
 
 async def tap(page, sel, nth=0, pause=0.5):
-    loc = page.locator(sel).nth(nth)
+    loc = page.locator(sel).locator('visible=true').nth(nth)
     await loc.scroll_into_view_if_needed()
     box = await loc.bounding_box()
     await page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
@@ -110,7 +113,7 @@ async def main():
     print('maths unit', mu['id'], mu['title'], '| evidence', mq['evidence'])
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, locale='kk-KZ', has_touch=False)
+        ctx = await b.new_context(viewport={'width': VW, 'height': VH}, device_scale_factor=DSF, locale='kk-KZ', has_touch=False)
         await ctx.add_init_script(TOUCH)
         page = await ctx.new_page()
         await page.goto(SITE + '/')
@@ -151,7 +154,7 @@ async def main():
         await tap(page, '#next', pause=1.0)
         r.mark('prove')
         await scroll_to(page, '[data-ev="b4:s1"]', top=110)
-        await tap(page, '[data-ev="b4:s1"]', pause=0.8)
+        await tap_word(page, '[data-ev="b4:s1"]', 'зейнеткерлер'); await asyncio.sleep(0.8)
         await tap(page, '#qpanel [data-opt="c"]', pause=0.6)
         await tap(page, '#check', pause=2.4)
         await scroll_to(page, 'tr[data-ev="b3:r1"]', top=130)
